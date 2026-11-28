@@ -1,0 +1,9 @@
+{
+  "name": "@rr/scripts",
+  "version": "0.1.0",
+  "description": "Repository checks run in CI.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
