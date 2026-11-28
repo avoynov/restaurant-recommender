@@ -5,9 +5,15 @@ tastes overlap, and recommends restaurants.
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`ingestion/`](ingestion/) | Fetches public Instagram, TikTok and Facebook posts and Google Maps places or shared lists, and stores normalized records (caption, comments or reviews, location or place details, media) for the dataset-population step | Working prototype |
+| [`jobs/ingest/`](jobs/ingest/) | Fetches public Instagram, TikTok and Facebook posts and Google Maps places or shared lists, and stores normalized records (caption, comments or reviews, location or place details, media) for the dataset-population step | Working prototype |
 | [`site/`](site/) | GitHub Pages app: share a link from any of the four platforms, count and scrape an Instagram profile, upload a platform's data export of saved items, browse saved posts with photos and videos served from our own copy | Prototype |
 | [`.github/workflows/ingest.yml`](.github/workflows/ingest.yml) | Runs the scraper in GitHub Actions when the app sends a request, saves results to the `data` branch, publishes Pages | Prototype |
+| [`supabase/`](supabase/) | Database migrations and tests for the Supabase backend (phase 1) | Building |
+| [`shared/`](shared/) | Plain JavaScript shared by jobs and Edge Functions | Building |
+| [`taxonomy/v1.0.json`](taxonomy/v1.0.json) | The 180-tag facet taxonomy every dossier is scored on | v1.0 |
+| [`eval/`](eval/) | Eval code and labelling guides (never eval data) | Planned |
+
+Working on the code? Start with [`CLAUDE.md`](CLAUDE.md): reading order, rules and how to run the tests and the local database.
 
 ## How the Pages app works
 

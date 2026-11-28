@@ -1,0 +1,10 @@
+{
+  "name": "@rr/shared",
+  "version": "0.1.0",
+  "description": "Plain ES-module JavaScript shared by the Node jobs and the Deno Edge Functions. No Node-only APIs.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "exports": { "./taxonomy": "./taxonomy.js" },
+  "scripts": { "test": "node --test" }
+}

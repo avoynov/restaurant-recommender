@@ -1,4 +1,4 @@
-# Runs the Instagram ingestion worker and publishes the Pages app.
+# Runs the ingest job (jobs/ingest) and publishes the Pages app.
 #
 # Triggered when the Pages app commits a request file to requests/, when the site or the
 # ingestion code changes, or by hand. Scraped data (database, statuses, photos and videos)
@@ -11,7 +11,7 @@ on:
     paths:
       - "requests/**"
       - "site/**"
-      - "ingestion/**"
+      - "jobs/ingest/**"
       - ".github/workflows/ingest.yml"
   workflow_dispatch:
 
@@ -44,8 +44,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Test ingestion
-        working-directory: ingestion
+      - name: Test the ingest job
+        working-directory: jobs/ingest
         run: npm test
 
       - name: Process pending requests
@@ -54,7 +54,7 @@ jobs:
           IG_MONTHLY_CAP_USD: ${{ vars.IG_MONTHLY_CAP_USD || '5' }}
         run: |
           mkdir -p requests
-          node ingestion/src/worker.js --requests requests --store store --public _site/data
+          node jobs/ingest/src/worker.js --requests requests --store store --public _site/data
 
       - name: Save results to the data branch
         working-directory: store
