@@ -6,3 +6,7 @@
 create extension if not exists vector with schema extensions;
 create extension if not exists postgis with schema extensions;
 create extension if not exists pg_trgm with schema extensions;
+
+-- GraphQL is on by default in hosted Supabase projects but not in the local stack. Turning it on
+-- here keeps local and CI the same as Test and Production, so the API access tests cover it too.
+create extension if not exists pg_graphql;

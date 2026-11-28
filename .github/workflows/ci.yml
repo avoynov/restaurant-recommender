@@ -57,3 +57,11 @@ jobs:
         run: supabase db reset
       - name: Lint the schema
         run: npm run db:lint
+      - name: Database tests (pgTAP)
+        run: npm run db:test
+      - name: API access tests (public key, two signed-in users, service key)
+        run: |
+          set -a
+          eval "$(supabase status -o env)"
+          set +a
+          npm run db:test:api
