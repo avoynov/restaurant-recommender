@@ -1,4 +1,4 @@
-# ingestion
+# jobs/ingest
 
 Fetches public Instagram posts (by post link, profile or saved-collection export), normalizes
 each one into the handoff record from the design doc (`schema_version` 1.0), and saves photos
@@ -9,7 +9,7 @@ Node 20+, no dependencies. Logged-out only: no Instagram accounts, no burner log
 ## Quick start
 
 ```bash
-cd ingestion
+cd jobs/ingest
 cp .env.example .env              # add APIFY_TOKEN
 node src/cli.js doctor            # checks token and network
 node src/cli.js fetch some.bistro https://www.instagram.com/reel/XXXX/ --limit 12 --dry-run

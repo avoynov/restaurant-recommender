@@ -1,0 +1,22 @@
+{
+  "name": "restaurant-recommender",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "jobs/ingest",
+    "scripts"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "check:data": "node scripts/check-no-data.js",
+    "db:start": "supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:lint": "supabase db lint --local --schema public,private,eval --level warning --fail-on warning",
+    "db:test:api": "node --test supabase/tests/api/*.test.js"
+  }
+}

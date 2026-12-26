@@ -1,0 +1,2190 @@
+{
+  "version": "1.0",
+  "released": "2026-11-28",
+  "spec": "https://claude.ai/artifact/NSju2uKzvWzo6N83JHwmvV",
+  "value_types": {
+    "scale": {
+      "values": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "unknown": true,
+      "filled_by": "claude",
+      "steps": {
+        "0": "Absent, and the evidence would show it if it were there",
+        "1": "Defining: people would describe the place by it",
+        "0.25": "A trace: present in a corner, a dish or one photo",
+        "0.5": "Clearly present, but not what the place is about",
+        "0.75": "Strong: most people would notice it"
+      }
+    },
+    "flag": {
+      "values": [
+        true,
+        false
+      ],
+      "unknown": true,
+      "filled_by": "claude"
+    },
+    "computed": {
+      "filled_by": "code"
+    }
+  },
+  "sources": {
+    "P": "photos",
+    "V": "video frames",
+    "M": "menu",
+    "T": "text",
+    "F": "Foursquare"
+  },
+  "evidence_id_prefixes": {
+    "P": "photo",
+    "V": "video frame",
+    "M": "menu section",
+    "T": "text (captions, comments, reviews, website)"
+  },
+  "confidence": {
+    "low": 0.3,
+    "medium": 0.6,
+    "high": 0.9,
+    "cap_by_independent_sources": {
+      "1": 0.6,
+      "2": 0.8
+    },
+    "cap_wrong_source_kind": 0.5
+  },
+  "groups": [
+    {
+      "id": "food",
+      "label": "Food and flavour"
+    },
+    {
+      "id": "origin",
+      "label": "Cuisine origin"
+    },
+    {
+      "id": "atmos",
+      "label": "Atmosphere"
+    },
+    {
+      "id": "design",
+      "label": "Design and materials"
+    },
+    {
+      "id": "format",
+      "label": "Format and service"
+    },
+    {
+      "id": "occasion",
+      "label": "Occasion and crowd"
+    }
+  ],
+  "tags": [
+    {
+      "id": "food.smoky",
+      "group": "food",
+      "type": "scale",
+      "means": "Smoke and char run through the cooking",
+      "best_sources": [
+        "M",
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.wood_fired",
+      "group": "food",
+      "type": "flag",
+      "means": "A wood oven or grill does the main cooking",
+      "best_sources": [
+        "P",
+        "V",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.chargrilled",
+      "group": "food",
+      "type": "scale",
+      "means": "Grilled, charred dishes are central",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.fermented",
+      "group": "food",
+      "type": "scale",
+      "means": "Ferments, pickles and cultured flavours are prominent",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.chilli_heat",
+      "group": "food",
+      "type": "scale",
+      "means": "The typical dish is properly spicy",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.sour_bright",
+      "group": "food",
+      "type": "scale",
+      "means": "Acidity, citrus and vinegar lead",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.rich_indulgent",
+      "group": "food",
+      "type": "scale",
+      "means": "Butter, cream and fat: heavy comfort",
+      "best_sources": [
+        "M",
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.delicate_refined",
+      "group": "food",
+      "type": "scale",
+      "means": "Subtle, precise flavours",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.umami_savoury",
+      "group": "food",
+      "type": "scale",
+      "means": "Deep savoury flavours: broths, ageing, soy, anchovy",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.herb_fresh",
+      "group": "food",
+      "type": "scale",
+      "means": "Fresh herbs and light, green flavours",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.raw_cured",
+      "group": "food",
+      "type": "scale",
+      "means": "Raw fish, crudo, tartare, cured meats",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.slow_cooked",
+      "group": "food",
+      "type": "scale",
+      "means": "Braises, stews and long-cooked dishes",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.fried_crispy",
+      "group": "food",
+      "type": "scale",
+      "means": "Fried, crisp dishes are a big part",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.handmade_pasta",
+      "group": "food",
+      "type": "flag",
+      "means": "Pasta made in-house",
+      "best_sources": [
+        "M",
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.house_bread",
+      "group": "food",
+      "type": "flag",
+      "means": "Bread baked in-house",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.butchery_aging",
+      "group": "food",
+      "type": "flag",
+      "means": "In-house butchery or dry-ageing",
+      "best_sources": [
+        "M",
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.nose_to_tail",
+      "group": "food",
+      "type": "scale",
+      "means": "Offal and whole-animal cooking",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.seafood_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Fish and shellfish lead the menu",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.meat_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Meat leads the menu",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.vegetable_led",
+      "group": "food",
+      "type": "scale",
+      "means": "Vegetables are the stars, not sides",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.plant_based_depth",
+      "group": "food",
+      "type": "scale",
+      "means": "A vegan gets a full, interesting meal",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.seasonal_menu",
+      "group": "food",
+      "type": "scale",
+      "means": "The menu follows the seasons",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.named_producers",
+      "group": "food",
+      "type": "scale",
+      "means": "Farms and suppliers are named",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.ingredient_first",
+      "group": "food",
+      "type": "scale",
+      "means": "Few ingredients, cooked simply to show them off",
+      "best_sources": [
+        "M",
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.modernist_technique",
+      "group": "food",
+      "type": "scale",
+      "means": "Foams, gels, tweezers, technical cooking",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.rustic_homestyle",
+      "group": "food",
+      "type": "scale",
+      "means": "Hearty, home-style cooking",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.street_food_style",
+      "group": "food",
+      "type": "scale",
+      "means": "Street-food dishes and presentation",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.dough_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Pizza, dumplings, flatbreads or bakes lead",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.noodle_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Noodles lead",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.rice_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Rice dishes lead",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.dessert_strength",
+      "group": "food",
+      "type": "scale",
+      "means": "Desserts are a reason to come",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.pastry_bakery",
+      "group": "food",
+      "type": "scale",
+      "means": "Pastries and baked goods are a highlight",
+      "best_sources": [
+        "M",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.specialty_coffee",
+      "group": "food",
+      "type": "scale",
+      "means": "Coffee is taken seriously",
+      "best_sources": [
+        "M",
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.natural_wine",
+      "group": "food",
+      "type": "scale",
+      "means": "Low-intervention wine is a focus",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.wine_depth",
+      "group": "food",
+      "type": "scale",
+      "means": "A long or serious wine list",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.cocktails",
+      "group": "food",
+      "type": "scale",
+      "means": "Cocktails are a focus",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.craft_beer",
+      "group": "food",
+      "type": "scale",
+      "means": "Craft or rare beers are a focus",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.tea_focus",
+      "group": "food",
+      "type": "scale",
+      "means": "Tea is taken seriously",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.no_low_drinks",
+      "group": "food",
+      "type": "scale",
+      "means": "Good alcohol-free drinks beyond soft drinks",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.artful_plating",
+      "group": "food",
+      "type": "scale",
+      "means": "Plates are composed to look beautiful",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.generous_portions",
+      "group": "food",
+      "type": "scale",
+      "means": "Portions are big",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "food.signature_dish",
+      "group": "food",
+      "type": "flag",
+      "means": "One dish the place is known for (named in its aspects)",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.specificity",
+      "group": "origin",
+      "type": "scale",
+      "means": "0 is pan-regional (\"Asian\"), 1 is one town or region's tradition (\"Hakka\", \"Pugliese\")",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.fusion",
+      "group": "origin",
+      "type": "scale",
+      "means": "Deliberately blends traditions",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.home_style",
+      "group": "origin",
+      "type": "scale",
+      "means": "Cooked as at home in the place of origin",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.refined_take",
+      "group": "origin",
+      "type": "scale",
+      "means": "A fine-dining take on the tradition",
+      "best_sources": [
+        "P",
+        "T",
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.fidelity",
+      "group": "origin",
+      "type": "scale",
+      "means": "Cooked as in the place of origin, not adapted for London",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.diaspora_hub",
+      "group": "origin",
+      "type": "scale",
+      "means": "Serves its own community: regulars, language, notices",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.imported_ingredients",
+      "group": "origin",
+      "type": "scale",
+      "means": "Key ingredients come from the region",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.original_language_menu",
+      "group": "origin",
+      "type": "flag",
+      "means": "Menu or signs in the original language",
+      "best_sources": [
+        "P",
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.chef_from_region",
+      "group": "origin",
+      "type": "flag",
+      "means": "Chef or owners come from the region",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.multi_cuisine",
+      "group": "origin",
+      "type": "flag",
+      "means": "The menu spans unrelated cuisines",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "origin.rare_in_london",
+      "group": "origin",
+      "type": "computed",
+      "means": "How few London places share this origin",
+      "best_sources": [],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.cosy",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Snug and warm, makes you want to stay",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.buzzy",
+      "group": "atmos",
+      "type": "scale",
+      "means": "The lively hum of a busy room",
+      "best_sources": [
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.hushed",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Quiet enough to talk softly",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.loud",
+      "group": "atmos",
+      "type": "scale",
+      "means": "You have to raise your voice",
+      "best_sources": [
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.intimate",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Small, close and personal",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.romantic",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Feels made for couples",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.relaxed_casual",
+      "group": "atmos",
+      "type": "scale",
+      "means": "No dress code, no fuss",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.formal",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Dressed up and ceremonial",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.candlelit",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Candles carry the light after dark",
+      "best_sources": [
+        "P",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.dim",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Low light overall",
+      "best_sources": [
+        "P",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.warm_light",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Amber, warm-coloured light",
+      "best_sources": [
+        "P",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.natural_light",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Daylight floods in",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.live_fire_visible",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Flames or embers in view of diners",
+      "best_sources": [
+        "P",
+        "V",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.fireplace",
+      "group": "atmos",
+      "type": "flag",
+      "means": "A real fireplace in the dining room",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.music_forward",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Music is part of the point",
+      "best_sources": [
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.live_music",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Live music, regularly",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.records_playing",
+      "group": "atmos",
+      "type": "flag",
+      "means": "Vinyl is played",
+      "best_sources": [
+        "P",
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.dj_nights",
+      "group": "atmos",
+      "type": "flag",
+      "means": "DJs play on some nights",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.kitchen_theatre",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Cooking sounds, smells and action fill the room",
+      "best_sources": [
+        "V",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.chef_presence",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Chefs are visible and engage",
+      "best_sources": [
+        "P",
+        "V",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.hidden",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Hard to find: unmarked door, basement, speakeasy",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.neighbourhood",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Regulars and a local feel",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.destination",
+      "group": "atmos",
+      "type": "scale",
+      "means": "People cross London for it",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.scene",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Fashionable crowd and hype",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.timeless",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Unchanged for decades, an institution",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.family_run",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Feels like a family business",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.quirky",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Eccentric, personal touches",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.glamorous",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Polished, sparkling, high style",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.no_frills",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Rough edges, all about the food",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.unhurried",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Nobody rushes you",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.fast_energy",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Quick turnover and pace",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.tight_tables",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Close tables, elbow to elbow",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.spacious",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Room between tables",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.transportive",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Feels like another country or era",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "atmos.nostalgic",
+      "group": "atmos",
+      "type": "scale",
+      "means": "Recalls a past era or childhood",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.wood",
+      "group": "design",
+      "type": "scale",
+      "means": "Wood dominates the surfaces",
+      "best_sources": [
+        "P",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.exposed_brick",
+      "group": "design",
+      "type": "scale",
+      "means": "Bare brick walls",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.stone_marble",
+      "group": "design",
+      "type": "scale",
+      "means": "Stone or marble surfaces",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.tiles",
+      "group": "design",
+      "type": "scale",
+      "means": "Tiled walls or floors are a feature",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.industrial",
+      "group": "design",
+      "type": "scale",
+      "means": "Concrete, metal, exposed pipes and ducts",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.plants_greenery",
+      "group": "design",
+      "type": "scale",
+      "means": "Plants are part of the look",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.vintage",
+      "group": "design",
+      "type": "scale",
+      "means": "Antique or vintage furniture and objects",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.eclectic",
+      "group": "design",
+      "type": "scale",
+      "means": "Deliberately mismatched pieces",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.minimalist",
+      "group": "design",
+      "type": "scale",
+      "means": "Bare and calm, few objects",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.maximalist",
+      "group": "design",
+      "type": "scale",
+      "means": "Busy, layered, ornate",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.art_on_walls",
+      "group": "design",
+      "type": "scale",
+      "means": "Art is a feature",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.mid_century",
+      "group": "design",
+      "type": "scale",
+      "means": "Mid-century modern style",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.art_deco",
+      "group": "design",
+      "type": "scale",
+      "means": "Art deco style",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.japanese_natural",
+      "group": "design",
+      "type": "scale",
+      "means": "Natural, imperfect, quiet (wabi-sabi)",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.scandinavian",
+      "group": "design",
+      "type": "scale",
+      "means": "Pale wood, light and simple",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.rustic",
+      "group": "design",
+      "type": "scale",
+      "means": "Farmhouse or trattoria rustic",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.classic_pub",
+      "group": "design",
+      "type": "scale",
+      "means": "A traditional British pub interior",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.bistro",
+      "group": "design",
+      "type": "scale",
+      "means": "The classic Parisian bistro look",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.bold_colour",
+      "group": "design",
+      "type": "scale",
+      "means": "Strong colours",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.muted_neutral",
+      "group": "design",
+      "type": "scale",
+      "means": "A soft, neutral palette",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.dark_moody",
+      "group": "design",
+      "type": "scale",
+      "means": "Dark walls and deep tones",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.handmade_ceramics",
+      "group": "design",
+      "type": "scale",
+      "means": "Handmade plates and cups",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.tablecloths",
+      "group": "design",
+      "type": "flag",
+      "means": "White or linen tablecloths",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.open_kitchen",
+      "group": "design",
+      "type": "scale",
+      "means": "How much of the kitchen diners can see",
+      "best_sources": [
+        "P",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.banquettes",
+      "group": "design",
+      "type": "flag",
+      "means": "Booths or banquette seating",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.high_ceilings",
+      "group": "design",
+      "type": "scale",
+      "means": "A tall, airy room",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.low_snug",
+      "group": "design",
+      "type": "scale",
+      "means": "Low ceilings and snug corners",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.view",
+      "group": "design",
+      "type": "scale",
+      "means": "A notable view: river, skyline, park",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.terrace",
+      "group": "design",
+      "type": "scale",
+      "means": "Outdoor seating, by size and quality",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.garden_courtyard",
+      "group": "design",
+      "type": "flag",
+      "means": "A garden or courtyard",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.basement",
+      "group": "design",
+      "type": "flag",
+      "means": "The dining room is below ground",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.historic_building",
+      "group": "design",
+      "type": "scale",
+      "means": "A listed or characterful old building",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.neon",
+      "group": "design",
+      "type": "flag",
+      "means": "Neon signs",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.statement_feature",
+      "group": "design",
+      "type": "scale",
+      "means": "One feature people photograph",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.bookshelves",
+      "group": "design",
+      "type": "flag",
+      "means": "Books on shelves",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.soft_textiles",
+      "group": "design",
+      "type": "scale",
+      "means": "Rugs, cushions, curtains",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "design.lighting_feature",
+      "group": "design",
+      "type": "scale",
+      "means": "Statement lights",
+      "best_sources": [
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.counter_seating",
+      "group": "format",
+      "type": "flag",
+      "means": "Seats at a counter or bar",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.chefs_counter",
+      "group": "format",
+      "type": "flag",
+      "means": "Seats facing the cooks",
+      "best_sources": [
+        "P",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.tasting_menu",
+      "group": "format",
+      "type": "flag",
+      "means": "Offers a tasting menu",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.tasting_menu_only",
+      "group": "format",
+      "type": "flag",
+      "means": "The tasting menu is the only option",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.small_plates",
+      "group": "format",
+      "type": "scale",
+      "means": "Small plates are the main way to order",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.family_style",
+      "group": "format",
+      "type": "scale",
+      "means": "Dishes are meant for sharing",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.omakase",
+      "group": "format",
+      "type": "flag",
+      "means": "A chef's-choice counter",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.set_lunch",
+      "group": "format",
+      "type": "flag",
+      "means": "A set lunch offer",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.walk_in_only",
+      "group": "format",
+      "type": "flag",
+      "means": "No bookings",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.hard_to_book",
+      "group": "format",
+      "type": "scale",
+      "means": "Tables go weeks ahead",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.queues",
+      "group": "format",
+      "type": "scale",
+      "means": "People queue",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.counter_order",
+      "group": "format",
+      "type": "flag",
+      "means": "Order and pay at a counter",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.bar_dining",
+      "group": "format",
+      "type": "scale",
+      "means": "The bar is the best seat",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.chef_interaction",
+      "group": "format",
+      "type": "scale",
+      "means": "Chefs serve and talk to you",
+      "best_sources": [
+        "T",
+        "V"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.staff_knowledge",
+      "group": "format",
+      "type": "scale",
+      "means": "Staff explain dishes and drinks well",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.warm_service",
+      "group": "format",
+      "type": "scale",
+      "means": "Staff make you feel welcome",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.formal_service",
+      "group": "format",
+      "type": "scale",
+      "means": "Polished, choreographed service",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.quick_service",
+      "group": "format",
+      "type": "scale",
+      "means": "Food arrives fast",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.long_meal",
+      "group": "format",
+      "type": "scale",
+      "means": "Meals are expected to last",
+      "best_sources": [
+        "T",
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.byob",
+      "group": "format",
+      "type": "flag",
+      "means": "Bring your own bottle",
+      "best_sources": [
+        "T",
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.cash_only",
+      "group": "format",
+      "type": "flag",
+      "means": "No cards",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.takeaway_focus",
+      "group": "format",
+      "type": "scale",
+      "means": "Mostly takeaway",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.pop_up",
+      "group": "format",
+      "type": "flag",
+      "means": "A pop-up or residency",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.supper_club",
+      "group": "format",
+      "type": "flag",
+      "means": "A supper club or communal-table event",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.food_hall_stall",
+      "group": "format",
+      "type": "flag",
+      "means": "A stall in a market or food hall",
+      "best_sources": [
+        "F",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.all_day",
+      "group": "format",
+      "type": "flag",
+      "means": "Open from breakfast to dinner",
+      "best_sources": [
+        "F",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.brunch",
+      "group": "format",
+      "type": "scale",
+      "means": "Brunch is a draw",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.late_kitchen",
+      "group": "format",
+      "type": "flag",
+      "means": "Food served after 10:30pm",
+      "best_sources": [
+        "T",
+        "F"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.good_value",
+      "group": "format",
+      "type": "scale",
+      "means": "Feels like good value for what it is",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.daily_menu",
+      "group": "format",
+      "type": "flag",
+      "means": "The menu changes daily",
+      "best_sources": [
+        "M",
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.short_menu",
+      "group": "format",
+      "type": "scale",
+      "means": "A short, focused menu",
+      "best_sources": [
+        "M"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "format.dog_friendly",
+      "group": "format",
+      "type": "flag",
+      "means": "Dogs welcome",
+      "best_sources": [
+        "T"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.date_night",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Made for an evening as a couple",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.first_date",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Relaxed enough for a first date",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.celebration",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Special enough for a big occasion",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.solo",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Easy and pleasant to eat alone",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.group_feast",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Built for a table of friends sharing",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.large_groups",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Can host 8 or more",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.business",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Suits a work meal",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.catch_up",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Good for a long talk with a friend",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.kids",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Welcoming to children",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.quick_bite",
+      "group": "occasion",
+      "type": "scale",
+      "means": "In and out within an hour",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.late_night",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Good after 10pm",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.laptop",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Fine to work from",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.pre_theatre",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Quick, timed early dinners",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.drinks_first",
+      "group": "occasion",
+      "type": "scale",
+      "means": "A bar to start the night",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.sunday_lunch",
+      "group": "occasion",
+      "type": "scale",
+      "means": "A Sunday lunch place",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.summer",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Best in warm weather",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.winter",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Best on a cold night",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.impress_visitor",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Somewhere to show off London",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.crowd_young",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Mostly a young crowd",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.crowd_established",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Mostly an older, established crowd",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.crowd_creative",
+      "group": "occasion",
+      "type": "scale",
+      "means": "A creative-industry crowd",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.crowd_tourists",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Many tourists",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    },
+    {
+      "id": "occasion.crowd_food_lovers",
+      "group": "occasion",
+      "type": "scale",
+      "means": "Chefs and food obsessives go",
+      "best_sources": [
+        "T",
+        "P"
+      ],
+      "status": "active",
+      "added_in": "1.0"
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2026-11-28",
+      "change": "First release: 180 tags in six groups.",
+      "reason": "Agreed with Voynov on 28 Nov 2026 (facet taxonomy and dossier spec v1.0)."
+    }
+  ]
+}

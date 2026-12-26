@@ -1,0 +1,67 @@
+# Checks every pull request and every push to main.
+#   node      unit tests for shared/, jobs/ and scripts/ (Node's built-in runner, no dependencies)
+#   no-data   blocks personal data, scraped data and secrets from this public repo
+#   database  starts a local Supabase, applies every migration to an empty database, lints the
+#             schema and runs the database and API access tests
+# Logs print counts and test names only: nothing here touches real data.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+
+  no-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/check-no-data.js
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.1
+      - name: Start a local Supabase (database, auth and API only)
+        run: npm run db:start
+      - name: Apply every migration to an empty database
+        run: supabase db reset
+      - name: Lint the schema
+        run: npm run db:lint
+      - name: Database tests (pgTAP)
+        run: npm run db:test
+      - name: API access tests (public key, two signed-in users, service key)
+        run: |
+          set -a
+          eval "$(supabase status -o env)"
+          set +a
+          npm run db:test:api

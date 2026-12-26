@@ -1,0 +1,62 @@
+# Applies new migrations to the Supabase Test project when they merge to main
+# (technical spec, "Environments"). Production is updated by hand from a tagged release.
+#
+# Needs these repository secrets, from the Test project:
+#   SUPABASE_URL            https://<project-ref>.supabase.co
+#   SUPABASE_DB_PASSWORD    the database password
+#   SUPABASE_ACCESS_TOKEN   a personal access token from supabase.com/dashboard/account/tokens
+# Until they exist the job skips with a notice, so merging before the project is set up is safe.
+name: Migrate Test database
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**", ".github/workflows/migrate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-test
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: Check the Test project is set up
+        id: ready
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::notice::Supabase Test project secrets are not set yet; skipping. See .github/workflows/migrate.yml."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            ref=$(printf '%s' "$SUPABASE_URL" | sed -E 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#')
+            if ! printf '%s' "$ref" | grep -Eq '^[a-z0-9]{20}$'; then
+              echo "::error::SUPABASE_URL should look like https://<20-character ref>.supabase.co"
+              exit 1
+            fi
+            echo "ref=$ref" >> "$GITHUB_OUTPUT"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.ready == 'true'
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.ready == 'true'
+        uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.1
+      - if: steps.ready.outputs.ready == 'true'
+        name: Link the Test project
+        run: supabase link --project-ref "${{ steps.ready.outputs.ref }}" --password "$SUPABASE_DB_PASSWORD"
+      - if: steps.ready.outputs.ready == 'true'
+        name: Show what will change
+        run: supabase db push --dry-run --password "$SUPABASE_DB_PASSWORD"
+      - if: steps.ready.outputs.ready == 'true'
+        name: Apply migrations
+        run: supabase db push --password "$SUPABASE_DB_PASSWORD"

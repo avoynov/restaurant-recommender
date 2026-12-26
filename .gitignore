@@ -1,8 +1,14 @@
+# Secrets
 .env
-ingestion/data/
+.env.*
+!.env.example
+
+# Local data never goes in this public repo (see CLAUDE.md)
 data/
-__pycache__/
-*.egg-info/
-.pytest_cache/
-.venv/
+jobs/ingest/data/
+store/
+
+# Tooling
 node_modules/
+supabase/.branches/
+supabase/.temp/
